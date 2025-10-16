@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Demo - TasteAura Restaurant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 1rem 2rem 1rem;
+        }
+        
+        .header-demo {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .logo h1 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .item-image {
+            height: 180px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e17a 50%, #d4af37 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .item-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .menu-item:hover .item-image::before {
+            left: 100%;
+        }
+        
+        .item-info {
+            padding: 1.5rem;
+        }
+        
+        .item-info h3 {
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .item-info p {
+            color: #5d6d7e;
+            margin: 0 0 1.5rem 0;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 1px 2px rgba(212, 175, 55, 0.2);
+        }
+        
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, var(--primary-color), #b8941f);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .add-to-cart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .add-to-cart-btn:hover::before {
+            left: 100%;
+        }
+        
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .add-to-cart-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .demo-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            text-shadow: 0 2px 4px rgba(212, 175, 55, 0.1);
+        }
+        
+        .demo-header p {
+            font-size: 1.1rem;
+            color: #5d6d7e;
+            margin: 0;
+        }
+        
+        .demo-instructions {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .demo-instructions::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(135deg, var(--primary-color), #f4e17a);
+            border-radius: 2px;
+        }
+        
+        .demo-instructions h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .instructions-list {
+            margin: 1rem 0 0 1rem;
+        }
+        
+        .instructions-list li {
+            margin-bottom: 0.75rem;
+            color: #34495e;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .instructions-list li strong {
+            color: var(--primary-color);
+        }
+        
+        .features-section {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .features-section h3 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 1px 2px rgba(212, 175, 55, 0.1);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .feature-item {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            color: #34495e;
+            font-weight: 500;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+        }
+        
+        .features-description {
+            margin-top: 1.5rem;
+            color: #5d6d7e;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Header with Cart -->
+    <div class="header-demo">
+        <div class="logo">
+            <h1>🍽️ TasteAura Demo</h1>
+        </div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <button class="cart-toggle" aria-label="Open shopping cart" title="View Cart" style="position: relative; padding: 0.75rem 1rem; font-size: 1.5rem; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);">
+                🛒
+                <span class="cart-count" style="position: absolute; top: -8px; right: -8px; background: #dc3545; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600;">0</span>
+            </button>
+            <button id="checkout-from-cart" class="add-to-cart-btn" style="padding: 0.75rem 1.5rem; margin-left: 0.5rem; display: none;" onclick="proceedToCheckout()">
+                Proceed to Checkout
+            </button>
+            <a href="pages/checkout-simple.html" style="text-decoration: none;">
+                <button class="add-to-cart-btn" style="padding: 0.75rem 1.5rem;">Direct Checkout</button>
+            </a>
+        </div>
+    </div>
+    
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>🛒 Cart Functionality Demo</h1>
+            <p>Test the complete eCommerce cart system with the items below</p>
+        </div>
+        
+        <div class="demo-instructions">
+            <h3>🎯 How to Test:</h3>
+            <ol class="instructions-list">
+                <li><strong>Add Items:</strong> Click "Add to Cart" buttons below</li>
+                <li><strong>View Cart:</strong> Click the cart icon (🛒) in the header</li>
+                <li><strong>Manage Items:</strong> Use +/- buttons to change quantities</li>
+                <li><strong>Remove Items:</strong> Click the × button next to items</li>
+                <li><strong>Checkout:</strong> Click "Proceed to Checkout" in the cart</li>
+                <li><strong>Complete Order:</strong> Fill the form and place your order</li>
+                <li><strong>Download Invoice:</strong> Get your PDF receipt</li>
+            </ol>
+            <p><strong>✨ Features:</strong> Real-time totals, localStorage persistence, responsive design, accessibility support, PDF invoices</p>
+        </div>
+        
+        <div class="menu-items">
+            <div class="menu-item">
+                <div class="item-image">🦑</div>
+                <div class="item-info">
+                    <h3>Crispy Calamari</h3>
+                    <p>Fresh squid rings with spicy marinara sauce and herbs</p>
+                    <div class="item-footer">
+                        <span class="price">$18.00</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('calamari', 'Crispy Calamari', 18.00)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-image">🦪</div>
+                <div class="item-info">
+                    <h3>Fresh Oysters</h3>
+                    <p>Half dozen fresh oysters with mignonette and cocktail sauce</p>
+                    <div class="item-footer">
+                        <span class="price">$24.00</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('oysters', 'Fresh Oysters', 24.00)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-image">🍝</div>
+                <div class="item-info">
+                    <h3>Truffle Bruschetta</h3>
+                    <p>Toasted sourdough with truffle oil, ricotta, and microgreens</p>
+                    <div class="item-footer">
+                        <span class="price">$16.00</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('bruschetta', 'Truffle Bruschetta', 16.00)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-image">🥩</div>
+                <div class="item-info">
+                    <h3>Wagyu Beef Carpaccio</h3>
+                    <p>Thinly sliced premium wagyu with capers and parmesan</p>
+                    <div class="item-footer">
+                        <span class="price">$32.00</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('carpaccio', 'Wagyu Beef Carpaccio', 32.00)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-image">🍤</div>
+                <div class="item-info">
+                    <h3>Coconut Shrimp</h3>
+                    <p>Crispy coconut-crusted jumbo shrimp with sweet chili sauce</p>
+                    <div class="item-footer">
+                        <span class="price">$22.00</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('shrimp', 'Coconut Shrimp', 22.00)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-image">🥗</div>
+                <div class="item-info">
+                    <h3>Caesar Salad</h3>
+                    <p>Romaine lettuce, parmesan, croutons, and house-made dressing</p>
+                    <div class="item-footer">
+                        <span class="price">$14.00</span>
+                        <button class="add-to-cart-btn" onclick="addToCart('caesar', 'Caesar Salad', 14.00)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features-section">
+            <h3>🎉 Cart Features Included</h3>
+            <div class="features-grid">
+                <div class="feature-item">✅ Smooth slide animation</div>
+                <div class="feature-item">✅ Real-time total calculation</div>
+                <div class="feature-item">✅ Quantity management</div>
+                <div class="feature-item">✅ Remove items</div>
+                <div class="feature-item">✅ LocalStorage persistence</div>
+                <div class="feature-item">✅ Responsive design</div>
+                <div class="feature-item">✅ Accessibility support</div>
+                <div class="feature-item">✅ PDF invoice generation</div>
+                <div class="feature-item">✅ Form validation</div>
+                <div class="feature-item">✅ Multiple payment methods</div>
+                <div class="feature-item">✅ Toast notifications</div>
+                <div class="feature-item">✅ Professional styling</div>
+            </div>
+            <p class="features-description">
+                This is a complete eCommerce cart system built with vanilla HTML, CSS, and JavaScript!
+            </p>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script src="js/cart-sidebar.js"></script>
+    <script>
+        // Function to proceed to checkout from cart demo page
+        function proceedToCheckout() {
+            if (window.cartSidebar && window.cartSidebar.cart.length > 0) {
+                // Save cart to session storage for checkout page
+                sessionStorage.setItem('checkoutCart', JSON.stringify(window.cartSidebar.cart));
+                // Navigate to checkout page
+                window.location.href = 'pages/checkout-simple.html';
+            }
+        }
+        
+        // Monitor cart changes to show/hide checkout button
+        function updateCheckoutButton() {
+            const checkoutBtn = document.getElementById('checkout-from-cart');
+            if (window.cartSidebar && checkoutBtn) {
+                const hasItems = window.cartSidebar.cart.length > 0;
+                checkoutBtn.style.display = hasItems ? 'inline-block' : 'none';
+                if (hasItems) {
+                    checkoutBtn.textContent = `Proceed to Checkout (${window.cartSidebar.cart.length})`;
+                }
+            }
+        }
+        
+        // Monitor cart changes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update initially
+            setTimeout(updateCheckoutButton, 100);
+            
+            // Update when cart changes (listen to storage changes)
+            window.addEventListener('storage', updateCheckoutButton);
+            
+            // Override cart sidebar methods to update button
+            if (window.cartSidebar) {
+                const originalAddToCart = window.cartSidebar.addToCart.bind(window.cartSidebar);
+                const originalRemoveFromCart = window.cartSidebar.removeFromCart.bind(window.cartSidebar);
+                const originalUpdateQuantity = window.cartSidebar.updateQuantity.bind(window.cartSidebar);
+                
+                window.cartSidebar.addToCart = function(item) {
+                    originalAddToCart(item);
+                    updateCheckoutButton();
+                };
+                
+                window.cartSidebar.removeFromCart = function(itemId) {
+                    originalRemoveFromCart(itemId);
+                    updateCheckoutButton();
+                };
+                
+                window.cartSidebar.updateQuantity = function(itemId, newQuantity) {
+                    originalUpdateQuantity(itemId, newQuantity);
+                    updateCheckoutButton();
+                };
+            }
+            
+            // Check again after cart sidebar is initialized
+            setTimeout(() => {
+                if (window.cartSidebar) {
+                    updateCheckoutButton();
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

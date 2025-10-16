@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TasteAura Restaurant - Premium dining experience with online booking and food ordering. Authentic cuisine in an elegant atmosphere.">
+    <meta name="keywords" content="restaurant, fine dining, online booking, food delivery, premium cuisine">
+    <meta name="author" content="TasteAura Restaurant">
+    <meta property="og:title" content="TasteAura Restaurant - Premium Dining Experience">
+    <meta property="og:description" content="Experience exceptional cuisine with our online booking and ordering system">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tastearaura-restaurant.com">
+    <title>TasteAura Restaurant - Premium Dining Experience</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><a href="index.html" aria-label="TasteAura Restaurant Home">TasteAura</a></h1>
+                </div>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu" role="menubar">
+                    <li role="none"><a href="index.html" role="menuitem" aria-current="page">Home</a></li>
+                    <li role="none"><a href="pages/menu.html" role="menuitem">Menu</a></li>
+                    <li role="none"><a href="pages/booking.html" role="menuitem">Book Table</a></li>
+                    <li role="none"><a href="pages/order.html" role="menuitem">Order Online</a></li>
+                    <li role="none"><a href="pages/gallery.html" role="menuitem">Gallery</a></li>
+                    <li role="none"><a href="pages/contact.html" role="menuitem">Contact</a></li>
+                </ul>
+                <button class="cart-toggle" aria-label="Open shopping cart" title="View Cart">
+                    🛒
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <h1 id="hero-title" class="hero-title">Welcome to TasteAura</h1>
+                <p class="hero-subtitle">Experience culinary excellence in an elegant atmosphere</p>
+                <div class="hero-buttons">
+                    <a href="pages/booking.html" class="btn btn-primary" role="button" aria-label="Book a table now">Book a Table</a>
+                    <a href="pages/menu.html" class="btn btn-secondary" role="button" aria-label="View our menu">View Menu</a>
+                </div>
+            </div>
+            <div class="hero-background" role="img" aria-label="Restaurant interior with elegant dining setup"></div>
+        </section>
+
+        <!-- Featured Dishes Section -->
+        <section class="featured-dishes" aria-labelledby="featured-title">
+            <div class="container">
+                <h2 id="featured-title">Chef's Specialties</h2>
+                <p class="section-subtitle">Discover our signature dishes crafted with passion</p>
+                <div class="dishes-grid" role="list">
+                    <article class="dish-card" role="listitem">
+                        <div class="dish-image" style="background-image: url('images/dish1.jpg')" role="img" aria-label="Grilled Salmon with herbs"></div>
+                        <div class="dish-info">
+                            <h3>Grilled Salmon</h3>
+                            <p>Fresh Atlantic salmon with herb butter and seasonal vegetables</p>
+                            <span class="price" aria-label="Price: 28 dollars">$28</span>
+                        </div>
+                    </article>
+                    <article class="dish-card" role="listitem">
+                        <div class="dish-image" style="background-image: url('images/dish2.jpg')" role="img" aria-label="Beef Tenderloin steak"></div>
+                        <div class="dish-info">
+                            <h3>Beef Tenderloin</h3>
+                            <p>Premium cut served with truffle mashed potatoes and red wine reduction</p>
+                            <span class="price" aria-label="Price: 42 dollars">$42</span>
+                        </div>
+                    </article>
+                    <article class="dish-card" role="listitem">
+                        <div class="dish-image" style="background-image: url('images/dish3.jpg')" role="img" aria-label="Lobster Risotto dish"></div>
+                        <div class="dish-info">
+                            <h3>Lobster Risotto</h3>
+                            <p>Creamy arborio rice with fresh lobster and saffron</p>
+                            <span class="price" aria-label="Price: 36 dollars">$36</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offers Section -->
+        <section class="special-offers" aria-labelledby="offers-title">
+            <div class="container">
+                <h2 id="offers-title">Special Offers</h2>
+                <div class="offers-grid" role="list">
+                    <div class="offer-card" role="listitem">
+                        <h3>Happy Hour</h3>
+                        <p>50% off selected appetizers and cocktails</p>
+                        <p class="offer-time">Daily 4PM - 6PM</p>
+                    </div>
+                    <div class="offer-card" role="listitem">
+                        <h3>Weekend Brunch</h3>
+                        <p>Special brunch menu with bottomless mimosas</p>
+                        <p class="offer-time">Saturdays & Sundays 10AM - 3PM</p>
+                    </div>
+                    <div class="offer-card" role="listitem">
+                        <h3>Date Night Special</h3>
+                        <p>3-course meal for two with complimentary wine</p>
+                        <p class="offer-time">Fridays after 7PM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 id="about-title">Our Story</h2>
+                        <p>For over two decades, Bella Vista has been a cornerstone of culinary excellence in the heart of the city. Our commitment to using the finest ingredients, combined with innovative cooking techniques, creates an unforgettable dining experience.</p>
+                        <p>Led by Executive Chef Maria Rodriguez, our team brings passion and creativity to every dish, ensuring that each visit is a journey through flavors that celebrate both tradition and innovation.</p>
+                        <div class="chef-info">
+                            <div class="chef-image" style="background-image: url('images/chef.jpg')" role="img" aria-label="Executive Chef Maria Rodriguez"></div>
+                            <div class="chef-details">
+                                <h4>Chef Maria Rodriguez</h4>
+                                <p>Executive Chef & Owner</p>
+                                <p>"Cooking is not just about feeding the body, but nourishing the soul."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-images">
+                        <div class="restaurant-image" style="background-image: url('images/restaurant-interior.jpg')" role="img" aria-label="Elegant restaurant dining room interior"></div>
+                        <div class="kitchen-image" style="background-image: url('images/kitchen.jpg')" role="img" aria-label="Professional kitchen with chefs at work"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials" aria-labelledby="testimonials-title">
+            <div class="container">
+                <h2 id="testimonials-title">What Our Guests Say</h2>
+                <div class="testimonials-slider" role="region" aria-label="Customer testimonials">
+                    <div class="testimonial active" role="article">
+                        <blockquote>
+                            <p>"Absolutely outstanding! The service was impeccable and the food was a culinary masterpiece. We'll definitely be back for our anniversary next year."</p>
+                            <cite>- Sarah Johnson</cite>
+                        </blockquote>
+                        <div class="rating" aria-label="5 star rating">
+                            <span>⭐⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                    <div class="testimonial" role="article">
+                        <blockquote>
+                            <p>"The ambiance is perfect for a romantic dinner. The lobster risotto is the best I've ever had. Highly recommend this place!"</p>
+                            <cite>- Michael Chen</cite>
+                        </blockquote>
+                        <div class="rating" aria-label="5 star rating">
+                            <span>⭐⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                    <div class="testimonial" role="article">
+                        <blockquote>
+                            <p>"Exceptional dining experience from start to finish. The staff is knowledgeable and the wine selection is superb."</p>
+                            <cite>- Emily Davis</cite>
+                        </blockquote>
+                        <div class="rating" aria-label="5 star rating">
+                            <span>⭐⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-dots" role="tablist" aria-label="Testimonial navigation">
+                    <button class="dot active" aria-label="View testimonial 1" role="tab" aria-selected="true"></button>
+                    <button class="dot" aria-label="View testimonial 2" role="tab" aria-selected="false"></button>
+                    <button class="dot" aria-label="View testimonial 3" role="tab" aria-selected="false"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions Section -->
+        <section class="quick-actions" aria-labelledby="quick-actions-title">
+            <div class="container">
+                <h2 id="quick-actions-title" class="visually-hidden">Quick Actions</h2>
+                <div class="actions-grid">
+                    <a href="pages/booking.html" class="action-card" aria-label="Make a reservation">
+                        <div class="action-icon" role="img" aria-label="Calendar icon">📅</div>
+                        <h3>Reserve a Table</h3>
+                        <p>Book your perfect dining experience</p>
+                    </a>
+                    <a href="pages/order.html" class="action-card" aria-label="Order food online">
+                        <div class="action-icon" role="img" aria-label="Shopping cart icon">🛒</div>
+                        <h3>Order Online</h3>
+                        <p>Enjoy our cuisine at home</p>
+                    </a>
+                    <a href="pages/contact.html" class="action-card" aria-label="Contact us">
+                        <div class="action-icon" role="img" aria-label="Phone icon">📞</div>
+                        <h3>Contact Us</h3>
+                        <p>Get in touch for any inquiries</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TasteAura</h3>
+                    <p>Experience culinary excellence in an elegant atmosphere. Join us for an unforgettable dining journey.</p>
+                    <div class="social-links" role="list" aria-label="Social media links">
+                        <a href="#" aria-label="Follow us on Facebook" role="listitem">📘</a>
+                        <a href="#" aria-label="Follow us on Instagram" role="listitem">📷</a>
+                        <a href="#" aria-label="Follow us on Twitter" role="listitem">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul role="list">
+                        <li role="listitem"><a href="pages/menu.html">Menu</a></li>
+                        <li role="listitem"><a href="pages/booking.html">Reservations</a></li>
+                        <li role="listitem"><a href="pages/order.html">Order Online</a></li>
+                        <li role="listitem"><a href="pages/gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <address>
+                        <p>📍 123 Culinary Street<br>Foodie District, FD 12345</p>
+                        <p>📞 <a href="tel:+1234567890">(123) 456-7890</a></p>
+                        <p>✉️ <a href="mailto:info@bellavista.com">info@bellavista.com</a></p>
+                    </address>
+                </div>
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <div class="hours" role="table" aria-label="Operating hours">
+                        <div role="row"><span>Monday - Thursday:</span> <span>5PM - 10PM</span></div>
+                        <div role="row"><span>Friday - Saturday:</span> <span>5PM - 11PM</span></div>
+                        <div role="row"><span>Sunday:</span> <span>4PM - 9PM</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bella Vista Restaurant. All rights reserved. | <a href="#" aria-label="Privacy Policy">Privacy Policy</a> | <a href="#" aria-label="Terms of Service">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "TasteAura Restaurant",
+        "description": "Premium dining experience with online booking and food ordering",
+        "url": "https://bellavista-restaurant.com",
+        "telephone": "+1234567890",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "123 Culinary Street",
+            "addressLocality": "Foodie District",
+            "postalCode": "12345"
+        },
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+                "opens": "17:00",
+                "closes": "22:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Friday", "Saturday"],
+                "opens": "17:00",
+                "closes": "23:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Sunday",
+                "opens": "16:00",
+                "closes": "21:00"
+            }
+        ],
+        "servesCuisine": "International",
+        "priceRange": "$$-$$$"
+    }
+    </script>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart-sidebar.js"></script>
+</body>
+</html>

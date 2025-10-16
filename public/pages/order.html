@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order food online from TasteAura Restaurant - Fresh cuisine delivered to your door">
+    <meta name="keywords" content="food delivery, online ordering, restaurant delivery, takeout">
+    <title>Order Online - TasteAura Restaurant</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><a href="../index.html" aria-label="TasteAura Restaurant Home">TasteAura</a></h1>
+                </div>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu" role="menubar">
+                    <li role="none"><a href="../index.html" role="menuitem">Home</a></li>
+                    <li role="none"><a href="menu.html" role="menuitem">Menu</a></li>
+                    <li role="none"><a href="booking.html" role="menuitem">Book Table</a></li>
+                    <li role="none"><a href="order.html" role="menuitem" aria-current="page">Order Online</a></li>
+                    <li role="none"><a href="gallery.html" role="menuitem">Gallery</a></li>
+                    <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+                </ul>
+                <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar" role="dialog" aria-labelledby="cart-title" aria-hidden="true">
+        <div class="cart-header">
+            <h2 id="cart-title">Your Order</h2>
+            <button class="cart-close" aria-label="Close cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-content" id="cart-content">
+            <div class="empty-cart" id="empty-cart">
+                <p>Your cart is empty</p>
+                <p>Add items from our menu to get started!</p>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+        </div>
+        <div class="cart-footer" id="cart-footer" style="display: none;">
+            <div class="cart-total">
+                <div class="subtotal-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="tax-row">
+                    <span>Tax (8.5%):</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="delivery-row">
+                    <span>Delivery Fee:</span>
+                    <span id="delivery">$3.99</span>
+                </div>
+                <div class="total-row">
+                    <strong>Total: <span id="total">$3.99</span></strong>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-large" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <main id="main-content" role="main">
+        <section class="page-hero" aria-labelledby="order-title">
+            <div class="container">
+                <h1 id="order-title">Order Online</h1>
+                <p class="page-subtitle">Enjoy TasteAura's exceptional cuisine from the comfort of your home</p>
+                <div class="delivery-info">
+                    <div class="delivery-item">
+                        <span class="icon">🚚</span>
+                        <span>Free delivery over $50</span>
+                    </div>
+                    <div class="delivery-item">
+                        <span class="icon">⏱️</span>
+                        <span>30-45 min delivery</span>
+                    </div>
+                    <div class="delivery-item">
+                        <span class="icon">📱</span>
+                        <span>Track your order</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="order-layout">
+            <div class="container">
+                <div class="order-content">
+                    <!-- Menu Categories -->
+                    <section class="order-menu">
+                        <div class="category-tabs">
+                            <button class="category-tab active" data-category="appetizers">Appetizers</button>
+                            <button class="category-tab" data-category="mains">Main Courses</button>
+                            <button class="category-tab" data-category="desserts">Desserts</button>
+                            <button class="category-tab" data-category="beverages">Beverages</button>
+                        </div>
+
+                        <!-- Appetizers -->
+                        <div class="menu-category active" id="appetizers-menu">
+                            <h2>Appetizers</h2>
+                            <div class="order-grid" role="list">
+                                <div class="order-item" role="listitem">
+                                    <div class="item-image" style="background-image: url('../images/bruschetta.jpg')" role="img" aria-label="Truffle Bruschetta"></div>
+                                    <div class="item-details">
+                                        <h3>Truffle Bruschetta</h3>
+                                        <p>Toasted artisan bread topped with wild mushrooms, truffle oil, and fresh herbs</p>
+                                        <div class="item-meta">
+                                            <span class="price">$16.00</span>
+                                            <span class="dietary-tags">
+                                                <span class="tag vegetarian">V</span>
+                                            </span>
+                                        </div>
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                            <span class="quantity">0</span>
+                                            <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                                            <button class="add-to-cart" onclick="addToCart('truffle-bruschetta', 'Truffle Bruschetta', 16.00, this)">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="order-item" role="listitem">
+                                    <div class="item-image" style="background-image: url('../images/oysters.jpg')" role="img" aria-label="Fresh Oysters"></div>
+                                    <div class="item-details">
+                                        <h3>Fresh Oysters</h3>
+                                        <p>Half dozen fresh Blue Point oysters with mignonette and cocktail sauce</p>
+                                        <div class="item-meta">
+                                            <span class="price">$24.00</span>
+                                            <span class="dietary-tags">
+                                                <span class="tag gluten-free">GF</span>
+                                            </span>
+                                        </div>
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                            <span class="quantity">0</span>
+                                            <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                                            <button class="add-to-cart" onclick="addToCart('fresh-oysters', 'Fresh Oysters', 24.00, this)">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="order-item" role="listitem">
+                                    <div class="item-image" style="background-image: url('../images/calamari.jpg')" role="img" aria-label="Crispy Calamari"></div>
+                                    <div class="item-details">
+                                        <h3>Crispy Calamari</h3>
+                                        <p>Golden fried squid rings served with spicy marinara and lemon aioli</p>
+                                        <div class="item-meta">
+                                            <span class="price">$18.00</span>
+                                        </div>
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                            <span class="quantity">0</span>
+                                            <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                                            <button class="add-to-cart" onclick="addToCart('crispy-calamari', 'Crispy Calamari', 18.00, this)">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Courses -->
+                        <div class="menu-category" id="mains-menu">
+                            <h2>Main Courses</h2>
+                            <div class="order-grid" role="list">
+                                <div class="order-item featured" role="listitem">
+                                    <div class="item-image" style="background-image: url('../images/beef-tenderloin.jpg')" role="img" aria-label="Beef Tenderloin"></div>
+                                    <div class="item-details">
+                                        <h3>Beef Tenderloin <span class="chef-special">Chef's Special</span></h3>
+                                        <p>8oz premium cut with truffle mashed potatoes and red wine reduction</p>
+                                        <div class="item-meta">
+                                            <span class="price">$42.00</span>
+                                            <span class="dietary-tags">
+                                                <span class="tag gluten-free">GF</span>
+                                            </span>
+                                        </div>
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                            <span class="quantity">0</span>
+                                            <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                                            <button class="add-to-cart" onclick="addToCart('beef-tenderloin', 'Beef Tenderloin', 42.00, this)">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="order-item" role="listitem">
+                                    <div class="item-image" style="background-image: url('../images/salmon.jpg')" role="img" aria-label="Grilled Salmon"></div>
+                                    <div class="item-details">
+                                        <h3>Grilled Atlantic Salmon</h3>
+                                        <p>Fresh salmon with herb butter, quinoa pilaf, and seasonal vegetables</p>
+                                        <div class="item-meta">
+                                            <span class="price">$28.00</span>
+                                            <span class="dietary-tags">
+                                                <span class="tag gluten-free">GF</span>
+                                            </span>
+                                        </div>
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                            <span class="quantity">0</span>
+                                            <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                                            <button class="add-to-cart" onclick="addToCart('grilled-salmon', 'Grilled Atlantic Salmon', 28.00, this)">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="order-item" role="listitem">
+                                    <div class="item-image" style="background-image: url('../images/lobster-risotto.jpg')" role="img" aria-label="Lobster Risotto"></div>
+                                    <div class="item-details">
+                                        <h3>Lobster Risotto</h3>
+                                        <p>Creamy arborio rice with fresh lobster meat, saffron, and peas</p>
+                                        <div class="item-meta">
+                                            <span class="price">$36.00</span>
+                                            <span class="dietary-tags">
+                                                <span class="tag gluten-free">GF</span>
+                                            </span>
+                                        </div>
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                            <span class="quantity">0</span>
+                                            <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                                            <button class="add-to-cart" onclick="addToCart('lobster-risotto', 'Lobster Risotto', 36.00, this)">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Desserts -->
+                        <div class="menu-category" id="desserts-menu">
+                            <h2>Desserts</h2>
+                            <div class="order-grid" role="list">
+                                <div class="order-item" role="listitem">
+                                    <div class="item-image" style="background-image: url('../images/chocolate-mousse.jpg')" role="img" aria-label="Dark Chocolate Mousse"></div>
+                                    <div class="item-details">
+                                        <h3>Dark Chocolate Mousse</h3>
+                                        <p>Rich Belgian chocolate mousse with raspberry coulis and fresh berries</p>
+                                        <div class="item-meta">
+                                            <span class="price">$12.00</span>
+                                            <span class="dietary-tags">
+                                                <span class="tag vegetarian">V</span>
+                                                <span class="tag gluten-free">GF</span>
+                                            </span>
+                                        </div>
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                            <span class="quantity">0</span>
+                                            <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                                            <button class="add-to-cart" onclick="addToCart('chocolate-mousse', 'Dark Chocolate Mousse', 12.00, this)">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="order-item" role="listitem">
+                                    <div class="item-image" style="background-image: url('../images/tiramisu.jpg')" role="img" aria-label="Classic Tiramisu"></div>
+                                    <div class="item-details">
+                                        <h3>Classic Tiramisu</h3>
+                                        <p>Traditional Italian dessert with espresso-soaked ladyfingers and mascarpone</p>
+                                        <div class="item-meta">
+                                            <span class="price">$10.00</span>
+                                            <span class="dietary-tags">
+                                                <span class="tag vegetarian">V</span>
+                                            </span>
+                                        </div>
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                            <span class="quantity">0</span>
+                                            <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                                            <button class="add-to-cart" onclick="addToCart('tiramisu', 'Classic Tiramisu', 10.00, this)">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Beverages -->
+                        <div class="menu-category" id="beverages-menu">
+                            <h2>Beverages</h2>
+                            <div class="order-grid" role="list">
+                                <div class="order-item" role="listitem">
+                                    <div class="item-details">
+                                        <h3>Fresh Orange Juice</h3>
+                                        <p>Freshly squeezed orange juice</p>
+                                        <div class="item-meta">
+                                            <span class="price">$6.00</span>
+                                        </div>
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                            <span class="quantity">0</span>
+                                            <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                                            <button class="add-to-cart" onclick="addToCart('orange-juice', 'Fresh Orange Juice', 6.00, this)">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="order-item" role="listitem">
+                                    <div class="item-details">
+                                        <h3>Artisan Coffee</h3>
+                                        <p>Freshly roasted single-origin coffee beans</p>
+                                        <div class="item-meta">
+                                            <span class="price">$4.00</span>
+                                        </div>
+                                        <div class="quantity-controls">
+                                            <button class="qty-btn" onclick="decreaseQty(this)">−</button>
+                                            <span class="quantity">0</span>
+                                            <button class="qty-btn" onclick="increaseQty(this)">+</button>
+                                            <button class="add-to-cart" onclick="addToCart('artisan-coffee', 'Artisan Coffee', 4.00, this)">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Fixed Cart Toggle -->
+                <button class="cart-toggle" onclick="toggleCart()" aria-label="Open cart">
+                    🛒 <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Checkout Modal -->
+        <div class="modal-overlay" style="display: none;"></div>
+        <div class="checkout-modal" id="checkout-modal" style="display: none;" role="dialog" aria-labelledby="checkout-title" aria-hidden="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="checkout-title">Checkout</h2>
+                    <button class="modal-close" id="close-checkout" onclick="closeCheckout()" aria-label="Close checkout">✕</button>
+                </div>
+                <form class="checkout-form" id="checkout-form">
+                    <div class="checkout-section">
+                        <h3>Customer Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="checkout-section">
+                        <h3>Delivery Address</h3>
+                        <div class="form-group">
+                            <label for="address">Street Address</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="zipCode">ZIP Code</label>
+                                <input type="text" id="zipCode" name="zipCode" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkout-section">
+                        <h3>Payment Method</h3>
+                        <div class="form-group">
+                            <select name="payment-method" required>
+                                <option value="">Select Payment Method</option>
+                                <option value="cash">Cash on Delivery</option>
+                                <option value="card">Credit/Debit Card</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="special-instructions">Special Instructions</label>
+                            <textarea id="special-instructions" name="special-instructions" rows="2" placeholder="Any special delivery instructions..."></textarea>
+                        </div>
+                    </div>
+                    <div class="checkout-section">
+                        <h3>Order Summary</h3>
+                        <div class="checkout-items" id="checkout-items"></div>
+                        <div class="checkout-total">
+                            <div class="total-line">Subtotal: <span id="checkout-subtotal">$0.00</span></div>
+                            <div class="total-line">Tax: <span id="checkout-tax">$0.00</span></div>
+                            <div class="total-line">Delivery: <span id="checkout-delivery">$4.99</span></div>
+                            <div class="total-line final-total">Total: <span id="checkout-total">$4.99</span></div>
+                        </div>
+                    </div>
+                    <div class="checkout-actions">
+                        <button type="submit" class="btn btn-primary btn-large">Place Order</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeCheckout()">Continue Shopping</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar" role="dialog" aria-labelledby="cart-title">
+        <div class="cart-header">
+            <h2 id="cart-title">Your Cart</h2>
+            <button class="cart-close" onclick="toggleCart()" aria-label="Close cart">✕</button>
+        </div>
+        
+        <div class="cart-content">
+            <div id="cart-empty" class="cart-empty" style="display: block;">
+                <p>Your cart is empty</p>
+                <p>Add some delicious items to get started!</p>
+            </div>
+            
+            <div id="cart-items" class="cart-items" style="display: none;">
+                <!-- Cart items will be populated here -->
+            </div>
+        </div>
+        
+        <div class="cart-summary" style="display: none;">
+            <div class="cart-totals">
+                <div class="total-line">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="total-line">
+                    <span>Tax:</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="total-line">
+                    <span>Delivery:</span>
+                    <span id="delivery-fee">$4.99</span>
+                </div>
+                <div class="total-line total-final">
+                    <span><strong>Total:</strong></span>
+                    <span id="total"><strong>$4.99</strong></span>
+                </div>
+            </div>
+            
+            <div class="cart-actions">
+                <button id="checkout-btn" class="btn btn-primary btn-large" onclick="proceedToCheckout()" disabled>
+                    Minimum $15.00 needed
+                </button>
+                <button class="btn btn-secondary" onclick="clearCart()">Clear Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TasteAura</h3>
+                    <p>Experience culinary excellence in an elegant atmosphere.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Delivery Info</h4>
+                    <p>Free delivery over $50<br>
+                    Delivery time: 30-45 minutes<br>
+                    Delivery area: 5 mile radius</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📞 (123) 456-7890<br>
+                    📧 orders@bellavista.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/order.js"></script>
+</body>
+</html>

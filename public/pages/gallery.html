@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TasteAura Restaurant Gallery - View photos of our dishes, ambiance, and dining experience">
+    <meta name="keywords" content="restaurant photos, food gallery, dining ambiance, TasteAura images">
+    <title>Gallery - TasteAura Restaurant</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><a href="../index.html" aria-label="TasteAura Restaurant Home">TasteAura</a></h1>
+                </div>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu" role="menubar">
+                    <li role="none"><a href="../index.html" role="menuitem">Home</a></li>
+                    <li role="none"><a href="menu.html" role="menuitem">Menu</a></li>
+                    <li role="none"><a href="booking.html" role="menuitem">Book Table</a></li>
+                    <li role="none"><a href="order.html" role="menuitem">Order Online</a></li>
+                    <li role="none"><a href="gallery.html" role="menuitem" aria-current="page">Gallery</a></li>
+                    <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+                </ul>
+                <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="page-hero" aria-labelledby="gallery-title">
+            <div class="container">
+                <h1 id="gallery-title">Gallery</h1>
+                <p class="page-subtitle">Discover the beauty and flavors of TasteAura</p>
+            </div>
+        </section>
+
+        <section class="gallery-filters" aria-label="Gallery categories">
+            <div class="container">
+                <nav class="filter-tabs" role="tablist">
+                    <button class="filter-tab active" role="tab" aria-selected="true" data-filter="all">All</button>
+                    <button class="filter-tab" role="tab" aria-selected="false" data-filter="food">Food</button>
+                    <button class="filter-tab" role="tab" aria-selected="false" data-filter="interior">Interior</button>
+                    <button class="filter-tab" role="tab" aria-selected="false" data-filter="events">Events</button>
+                    <button class="filter-tab" role="tab" aria-selected="false" data-filter="chef">Chef</button>
+                </nav>
+            </div>
+        </section>
+
+        <section class="gallery-content">
+            <div class="container">
+                <div class="gallery-grid" role="list" aria-live="polite">
+                    <!-- Food Photos -->
+                    <div class="gallery-item" data-category="food" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/beef-dish.jpg')" role="img" aria-label="Grilled beef tenderloin with vegetables">
+                            <div class="image-overlay">
+                                <h3>Beef Tenderloin</h3>
+                                <p>Premium cuts prepared to perfection</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-category="food" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/seafood-platter.jpg')" role="img" aria-label="Fresh seafood platter with lobster and salmon">
+                            <div class="image-overlay">
+                                <h3>Seafood Platter</h3>
+                                <p>Fresh catch from local waters</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-category="food" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/dessert-selection.jpg')" role="img" aria-label="Assorted desserts including chocolate mousse and tiramisu">
+                            <div class="image-overlay">
+                                <h3>Dessert Selection</h3>
+                                <p>Sweet endings to your meal</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interior Photos -->
+                    <div class="gallery-item" data-category="interior" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/dining-room.jpg')" role="img" aria-label="Elegant main dining room with warm lighting">
+                            <div class="image-overlay">
+                                <h3>Main Dining Room</h3>
+                                <p>Elegant atmosphere for memorable meals</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-category="interior" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/private-dining.jpg')" role="img" aria-label="Private dining room setup for special occasions">
+                            <div class="image-overlay">
+                                <h3>Private Dining</h3>
+                                <p>Intimate spaces for special occasions</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-category="interior" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/bar-area.jpg')" role="img" aria-label="Stylish bar area with craft cocktails">
+                            <div class="image-overlay">
+                                <h3>Bar Area</h3>
+                                <p>Craft cocktails and fine wines</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Events Photos -->
+                    <div class="gallery-item" data-category="events" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/wedding-dinner.jpg')" role="img" aria-label="Wedding reception dinner setup">
+                            <div class="image-overlay">
+                                <h3>Wedding Reception</h3>
+                                <p>Celebrating love with exceptional cuisine</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-category="events" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/business-event.jpg')" role="img" aria-label="Corporate business dinner event">
+                            <div class="image-overlay">
+                                <h3>Corporate Events</h3>
+                                <p>Professional gatherings with style</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chef Photos -->
+                    <div class="gallery-item" data-category="chef" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/chef-cooking.jpg')" role="img" aria-label="Chef Maria Rodriguez preparing a dish in the kitchen">
+                            <div class="image-overlay">
+                                <h3>Chef at Work</h3>
+                                <p>Culinary artistry in motion</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-category="chef" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/kitchen-team.jpg')" role="img" aria-label="Kitchen team working together during service">
+                            <div class="image-overlay">
+                                <h3>Kitchen Team</h3>
+                                <p>Dedicated professionals creating magic</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More Food Photos -->
+                    <div class="gallery-item" data-category="food" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/pasta-dish.jpg')" role="img" aria-label="House-made pasta with truffle sauce">
+                            <div class="image-overlay">
+                                <h3>Truffle Pasta</h3>
+                                <p>House-made with finest ingredients</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-category="food" role="listitem">
+                        <div class="gallery-image" style="background-image: url('../images/gallery/wine-pairing.jpg')" role="img" aria-label="Wine pairing with cheese and appetizers">
+                            <div class="image-overlay">
+                                <h3>Wine Pairing</h3>
+                                <p>Perfect combinations for every palate</p>
+                                <button class="view-btn" onclick="openLightbox(this)" aria-label="View larger image">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div class="lightbox" id="lightbox" style="display: none;" role="dialog" aria-labelledby="lightbox-title" aria-hidden="true">
+            <div class="lightbox-content">
+                <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close lightbox">✕</button>
+                <div class="lightbox-image-container">
+                    <img id="lightbox-image" src="" alt="" class="lightbox-image">
+                </div>
+                <div class="lightbox-info">
+                    <h3 id="lightbox-title">Image Title</h3>
+                    <p id="lightbox-description">Image description</p>
+                </div>
+                <div class="lightbox-nav">
+                    <button class="lightbox-prev" onclick="prevImage()" aria-label="Previous image">❮</button>
+                    <button class="lightbox-next" onclick="nextImage()" aria-label="Next image">❯</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TasteAura</h3>
+                    <p>Experience culinary excellence in an elegant atmosphere.</p>
+                    <div class="social-links" role="list" aria-label="Social media links">
+                        <a href="#" aria-label="Follow us on Facebook" role="listitem">📘</a>
+                        <a href="#" aria-label="Follow us on Instagram" role="listitem">📷</a>
+                        <a href="#" aria-label="Follow us on Twitter" role="listitem">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul role="list">
+                        <li role="listitem"><a href="menu.html">Menu</a></li>
+                        <li role="listitem"><a href="booking.html">Reservations</a></li>
+                        <li role="listitem"><a href="order.html">Order Online</a></li>
+                        <li role="listitem"><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <address>
+                        <p>📍 123 Culinary Street<br>Foodie District, FD 12345</p>
+                        <p>📞 <a href="tel:+1234567890">(123) 456-7890</a></p>
+                        <p>✉️ <a href="mailto:info@bellavista.com">info@bellavista.com</a></p>
+                    </address>
+                </div>
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <div class="hours">
+                        <div><span>Mon-Thu:</span> <span>5PM-10PM</span></div>
+                        <div><span>Fri-Sat:</span> <span>5PM-11PM</span></div>
+                        <div><span>Sunday:</span> <span>4PM-9PM</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/gallery.js"></script>
+</body>
+</html>

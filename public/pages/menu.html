@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TasteAura Restaurant Menu - Browse our exquisite selection of appetizers, main courses, desserts, and beverages">
+    <meta name="keywords" content="restaurant menu, fine dining, appetizers, main courses, desserts, beverages">
+    <title>Menu - TasteAura Restaurant</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><a href="../index.html" aria-label="TasteAura Restaurant Home">TasteAura</a></h1>
+                </div>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu" role="menubar">
+                    <li role="none"><a href="../index.html" role="menuitem">Home</a></li>
+                    <li role="none"><a href="menu.html" role="menuitem" aria-current="page">Menu</a></li>
+                    <li role="none"><a href="booking.html" role="menuitem">Book Table</a></li>
+                    <li role="none"><a href="order.html" role="menuitem">Order Online</a></li>
+                    <li role="none"><a href="gallery.html" role="menuitem">Gallery</a></li>
+                    <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+                </ul>
+                <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="page-hero" aria-labelledby="menu-title">
+            <div class="container">
+                <h1 id="menu-title">Our Menu</h1>
+                <p class="page-subtitle">Discover our culinary masterpieces crafted with passion and finest ingredients</p>
+            </div>
+        </section>
+
+        <section class="menu-navigation" aria-label="Menu categories">
+            <div class="container">
+                <nav class="menu-tabs" role="tablist">
+                    <button class="menu-tab active" role="tab" aria-selected="true" aria-controls="appetizers" data-category="appetizers">Appetizers</button>
+                    <button class="menu-tab" role="tab" aria-selected="false" aria-controls="mains" data-category="mains">Main Courses</button>
+                    <button class="menu-tab" role="tab" aria-selected="false" aria-controls="desserts" data-category="desserts">Desserts</button>
+                    <button class="menu-tab" role="tab" aria-selected="false" aria-controls="beverages" data-category="beverages">Beverages</button>
+                </nav>
+            </div>
+        </section>
+
+        <section class="menu-content" aria-live="polite">
+            <div class="container">
+                <!-- Appetizers -->
+                <div id="appetizers" class="menu-category active" role="tabpanel" aria-labelledby="appetizers-tab">
+                    <h2 class="category-title">Appetizers</h2>
+                    <p class="category-description">Start your culinary journey with our carefully crafted appetizers</p>
+                    <div class="menu-grid" role="list">
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/bruschetta.jpg')" role="img" aria-label="Truffle Bruschetta"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Truffle Bruschetta</h3>
+                                    <span class="price" aria-label="Price: 16 dollars">$16</span>
+                                </div>
+                                <p class="description">Toasted artisan bread topped with wild mushrooms, truffle oil, and fresh herbs</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag vegetarian" role="listitem" aria-label="Vegetarian">V</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/oysters.jpg')" role="img" aria-label="Fresh Oysters"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Fresh Oysters</h3>
+                                    <span class="price" aria-label="Price: 24 dollars">$24</span>
+                                </div>
+                                <p class="description">Half dozen fresh Blue Point oysters with mignonette and cocktail sauce</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag gluten-free" role="listitem" aria-label="Gluten Free">GF</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/calamari.jpg')" role="img" aria-label="Crispy Calamari"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Crispy Calamari</h3>
+                                    <span class="price" aria-label="Price: 18 dollars">$18</span>
+                                </div>
+                                <p class="description">Golden fried squid rings served with spicy marinara and lemon aioli</p>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/cheese-board.jpg')" role="img" aria-label="Artisan Cheese Board"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Artisan Cheese Board</h3>
+                                    <span class="price" aria-label="Price: 22 dollars">$22</span>
+                                </div>
+                                <p class="description">Selection of imported cheeses with honey, nuts, and fresh fruit</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag vegetarian" role="listitem" aria-label="Vegetarian">V</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Main Courses -->
+                <div id="mains" class="menu-category" role="tabpanel" aria-labelledby="mains-tab">
+                    <h2 class="category-title">Main Courses</h2>
+                    <p class="category-description">Indulge in our signature dishes prepared by our expert chefs</p>
+                    <div class="menu-grid" role="list">
+                        <article class="menu-item featured" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/beef-tenderloin.jpg')" role="img" aria-label="Beef Tenderloin"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Beef Tenderloin <span class="chef-special">Chef's Special</span></h3>
+                                    <span class="price" aria-label="Price: 42 dollars">$42</span>
+                                </div>
+                                <p class="description">8oz premium cut with truffle mashed potatoes and red wine reduction</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag gluten-free" role="listitem" aria-label="Gluten Free">GF</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/salmon.jpg')" role="img" aria-label="Grilled Salmon"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Grilled Atlantic Salmon</h3>
+                                    <span class="price" aria-label="Price: 28 dollars">$28</span>
+                                </div>
+                                <p class="description">Fresh salmon with herb butter, quinoa pilaf, and seasonal vegetables</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag gluten-free" role="listitem" aria-label="Gluten Free">GF</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/lobster-risotto.jpg')" role="img" aria-label="Lobster Risotto"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Lobster Risotto</h3>
+                                    <span class="price" aria-label="Price: 36 dollars">$36</span>
+                                </div>
+                                <p class="description">Creamy arborio rice with fresh lobster meat, saffron, and peas</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag gluten-free" role="listitem" aria-label="Gluten Free">GF</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/duck.jpg')" role="img" aria-label="Roasted Duck"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Roasted Duck Breast</h3>
+                                    <span class="price" aria-label="Price: 34 dollars">$34</span>
+                                </div>
+                                <p class="description">Slow-roasted duck with cherry gastrique and wild rice stuffing</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag gluten-free" role="listitem" aria-label="Gluten Free">GF</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/pasta.jpg')" role="img" aria-label="Truffle Pasta"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Truffle Pasta</h3>
+                                    <span class="price" aria-label="Price: 26 dollars">$26</span>
+                                </div>
+                                <p class="description">House-made fettuccine with wild mushrooms, truffle cream sauce, and parmesan</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag vegetarian" role="listitem" aria-label="Vegetarian">V</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/lamb.jpg')" role="img" aria-label="Herb-Crusted Lamb"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Herb-Crusted Lamb</h3>
+                                    <span class="price" aria-label="Price: 38 dollars">$38</span>
+                                </div>
+                                <p class="description">Rack of lamb with rosemary crust, ratatouille, and mint jus</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag gluten-free" role="listitem" aria-label="Gluten Free">GF</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div id="desserts" class="menu-category" role="tabpanel" aria-labelledby="desserts-tab">
+                    <h2 class="category-title">Desserts</h2>
+                    <p class="category-description">Sweet endings to your perfect meal</p>
+                    <div class="menu-grid" role="list">
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/chocolate-mousse.jpg')" role="img" aria-label="Dark Chocolate Mousse"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Dark Chocolate Mousse</h3>
+                                    <span class="price" aria-label="Price: 12 dollars">$12</span>
+                                </div>
+                                <p class="description">Rich Belgian chocolate mousse with raspberry coulis and fresh berries</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag vegetarian" role="listitem" aria-label="Vegetarian">V</span>
+                                    <span class="dietary-tag gluten-free" role="listitem" aria-label="Gluten Free">GF</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/tiramisu.jpg')" role="img" aria-label="Classic Tiramisu"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Classic Tiramisu</h3>
+                                    <span class="price" aria-label="Price: 10 dollars">$10</span>
+                                </div>
+                                <p class="description">Traditional Italian dessert with espresso-soaked ladyfingers and mascarpone</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag vegetarian" role="listitem" aria-label="Vegetarian">V</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/creme-brulee.jpg')" role="img" aria-label="Vanilla Crème Brûlée"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>Vanilla Crème Brûlée</h3>
+                                    <span class="price" aria-label="Price: 11 dollars">$11</span>
+                                </div>
+                                <p class="description">Silky vanilla custard with caramelized sugar crust</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag vegetarian" role="listitem" aria-label="Vegetarian">V</span>
+                                    <span class="dietary-tag gluten-free" role="listitem" aria-label="Gluten Free">GF</span>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="menu-item" role="listitem">
+                            <div class="item-image" style="background-image: url('../images/cheesecake.jpg')" role="img" aria-label="New York Cheesecake"></div>
+                            <div class="item-info">
+                                <div class="item-header">
+                                    <h3>New York Cheesecake</h3>
+                                    <span class="price" aria-label="Price: 9 dollars">$9</span>
+                                </div>
+                                <p class="description">Classic rich cheesecake with graham cracker crust and berry compote</p>
+                                <div class="dietary-info" role="list" aria-label="Dietary information">
+                                    <span class="dietary-tag vegetarian" role="listitem" aria-label="Vegetarian">V</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Beverages -->
+                <div id="beverages" class="menu-category" role="tabpanel" aria-labelledby="beverages-tab">
+                    <h2 class="category-title">Beverages</h2>
+                    <p class="category-description">Carefully curated selection of wines, cocktails, and non-alcoholic drinks</p>
+                    <div class="beverage-sections">
+                        <div class="beverage-section">
+                            <h3>Wine Selection</h3>
+                            <div class="menu-grid" role="list">
+                                <article class="menu-item" role="listitem">
+                                    <div class="item-info">
+                                        <div class="item-header">
+                                            <h4>Château Margaux 2018</h4>
+                                            <span class="price" aria-label="Price: 180 dollars">$180</span>
+                                        </div>
+                                        <p class="description">Full-bodied Bordeaux with notes of blackcurrant and oak</p>
+                                        <p class="wine-details">Red Wine • Bordeaux, France</p>
+                                    </div>
+                                </article>
+                                <article class="menu-item" role="listitem">
+                                    <div class="item-info">
+                                        <div class="item-header">
+                                            <h4>Dom Pérignon 2012</h4>
+                                            <span class="price" aria-label="Price: 220 dollars">$220</span>
+                                        </div>
+                                        <p class="description">Prestigious champagne with elegant bubbles and complex flavors</p>
+                                        <p class="wine-details">Champagne • Champagne, France</p>
+                                    </div>
+                                </article>
+                                <article class="menu-item" role="listitem">
+                                    <div class="item-info">
+                                        <div class="item-header">
+                                            <h4>Cloudy Bay Sauvignon Blanc</h4>
+                                            <span class="price" aria-label="Price: 45 dollars">$45</span>
+                                        </div>
+                                        <p class="description">Crisp white wine with tropical fruit and citrus notes</p>
+                                        <p class="wine-details">White Wine • Marlborough, New Zealand</p>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                        <div class="beverage-section">
+                            <h3>Signature Cocktails</h3>
+                            <div class="menu-grid" role="list">
+                                <article class="menu-item" role="listitem">
+                                    <div class="item-info">
+                                        <div class="item-header">
+                                            <h4>Bella Vista Martini</h4>
+                                            <span class="price" aria-label="Price: 15 dollars">$15</span>
+                                        </div>
+                                        <p class="description">Premium vodka with elderflower liqueur and fresh cucumber</p>
+                                    </div>
+                                </article>
+                                <article class="menu-item" role="listitem">
+                                    <div class="item-info">
+                                        <div class="item-header">
+                                            <h4>Smoked Old Fashioned</h4>
+                                            <span class="price" aria-label="Price: 16 dollars">$16</span>
+                                        </div>
+                                        <p class="description">Bourbon whiskey with maple syrup and cherry wood smoke</p>
+                                    </div>
+                                </article>
+                                <article class="menu-item" role="listitem">
+                                    <div class="item-info">
+                                        <div class="item-header">
+                                            <h4>Garden Fresh Gin & Tonic</h4>
+                                            <span class="price" aria-label="Price: 14 dollars">$14</span>
+                                        </div>
+                                        <p class="description">Artisan gin with house-made tonic and fresh herbs</p>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                        <div class="beverage-section">
+                            <h3>Non-Alcoholic</h3>
+                            <div class="menu-grid" role="list">
+                                <article class="menu-item" role="listitem">
+                                    <div class="item-info">
+                                        <div class="item-header">
+                                            <h4>Fresh Juices</h4>
+                                            <span class="price" aria-label="Price: 6 dollars">$6</span>
+                                        </div>
+                                        <p class="description">Orange, apple, cranberry, or seasonal fruit blend</p>
+                                    </div>
+                                </article>
+                                <article class="menu-item" role="listitem">
+                                    <div class="item-info">
+                                        <div class="item-header">
+                                            <h4>Artisan Coffee</h4>
+                                            <span class="price" aria-label="Price: 4 dollars">$4</span>
+                                        </div>
+                                        <p class="description">Freshly roasted single-origin coffee beans</p>
+                                    </div>
+                                </article>
+                                <article class="menu-item" role="listitem">
+                                    <div class="item-info">
+                                        <div class="item-header">
+                                            <h4>Premium Teas</h4>
+                                            <span class="price" aria-label="Price: 5 dollars">$5</span>
+                                        </div>
+                                        <p class="description">Selection of black, green, herbal, and specialty teas</p>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-cta" aria-labelledby="cta-title">
+            <div class="container">
+                <h2 id="cta-title">Ready to Experience Bella Vista?</h2>
+                <p>Book your table now or order online for delivery</p>
+                <div class="cta-buttons">
+                    <a href="booking.html" class="btn btn-primary" role="button">Reserve Table</a>
+                    <a href="order.html" class="btn btn-secondary" role="button">Order Online</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TasteAura</h3>
+                    <p>Experience culinary excellence in an elegant atmosphere.</p>
+                    <div class="social-links" role="list" aria-label="Social media links">
+                        <a href="#" aria-label="Follow us on Facebook" role="listitem">📘</a>
+                        <a href="#" aria-label="Follow us on Instagram" role="listitem">📷</a>
+                        <a href="#" aria-label="Follow us on Twitter" role="listitem">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul role="list">
+                        <li role="listitem"><a href="menu.html">Menu</a></li>
+                        <li role="listitem"><a href="booking.html">Reservations</a></li>
+                        <li role="listitem"><a href="order.html">Order Online</a></li>
+                        <li role="listitem"><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <address>
+                        <p>📍 123 Culinary Street<br>Foodie District, FD 12345</p>
+                        <p>📞 <a href="tel:+1234567890">(123) 456-7890</a></p>
+                        <p>✉️ <a href="mailto:info@bellavista.com">info@bellavista.com</a></p>
+                    </address>
+                </div>
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <div class="hours">
+                        <div><span>Mon-Thu:</span> <span>5PM-10PM</span></div>
+                        <div><span>Fri-Sat:</span> <span>5PM-11PM</span></div>
+                        <div><span>Sunday:</span> <span>4PM-9PM</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

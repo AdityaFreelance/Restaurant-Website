@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout - Complete your TasteAura food order">
+    <meta name="keywords" content="checkout, payment, delivery, food order">
+    <title>Checkout - TasteAura Restaurant</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><a href="../index.html" aria-label="TasteAura Restaurant Home">TasteAura</a></h1>
+                </div>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu" role="menubar">
+                    <li role="none"><a href="../index.html" role="menuitem">Home</a></li>
+                    <li role="none"><a href="menu.html" role="menuitem">Menu</a></li>
+                    <li role="none"><a href="booking.html" role="menuitem">Book Table</a></li>
+                    <li role="none"><a href="order.html" role="menuitem">Order Online</a></li>
+                    <li role="none"><a href="gallery.html" role="menuitem">Gallery</a></li>
+                    <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+                </ul>
+                <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- Checkout Progress -->
+        <section class="checkout-progress" aria-label="Checkout progress">
+            <div class="container">
+                <ol class="progress-steps">
+                    <li class="step active" aria-current="step">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Delivery Details</span>
+                    </li>
+                    <li class="step">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Payment</span>
+                    </li>
+                    <li class="step">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Confirmation</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="checkout-section">
+            <div class="container">
+                <div class="checkout-layout">
+                    <!-- Checkout Form -->
+                    <div class="checkout-form-container">
+                        <h1>Checkout</h1>
+                        
+                        <!-- Step 1: Delivery Details -->
+                        <div id="step-delivery" class="checkout-step active">
+                            <h2>Delivery Information</h2>
+                            
+                            <form id="delivery-form" class="checkout-form" novalidate>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName" class="form-label">First Name <span class="required" aria-label="required">*</span></label>
+                                        <input type="text" id="firstName" name="firstName" class="form-input" required 
+                                               aria-describedby="firstName-error" autocomplete="given-name"
+                                               pattern="[a-zA-Z\s-']{2,}" title="Name must contain only letters and be at least 2 characters">
+                                        <div id="firstName-error" class="error-message" role="alert" aria-live="polite"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName" class="form-label">Last Name <span class="required" aria-label="required">*</span></label>
+                                        <input type="text" id="lastName" name="lastName" class="form-input" required 
+                                               aria-describedby="lastName-error" autocomplete="family-name"
+                                               pattern="[a-zA-Z\s-']{2,}" title="Name must contain only letters and be at least 2 characters">
+                                        <div id="lastName-error" class="error-message" role="alert" aria-live="polite"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email Address <span class="required" aria-label="required">*</span></label>
+                                        <input type="email" id="email" name="email" class="form-input" required 
+                                               aria-describedby="email-error" autocomplete="email"
+                                               title="Please enter a valid email address">
+                                        <div id="email-error" class="error-message" role="alert" aria-live="polite"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone" class="form-label">Phone Number <span class="required" aria-label="required">*</span></label>
+                                        <input type="tel" id="phone" name="phone" class="form-input" required 
+                                               aria-describedby="phone-error" autocomplete="tel"
+                                               pattern="^\(?[0-9]{3}\)?[-. ]?[0-9]{3}[-. ]?[0-9]{4}$"
+                                               title="Please enter a valid phone number (e.g., (123) 456-7890)"
+                                               placeholder="(123) 456-7890">
+                                        <div id="phone-error" class="error-message" role="alert" aria-live="polite"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="address" class="form-label">Street Address <span class="required" aria-label="required">*</span></label>
+                                    <input type="text" id="address" name="address" class="form-input" required 
+                                           aria-describedby="address-error" autocomplete="street-address"
+                                           minlength="5" title="Please enter your complete street address">
+                                    <div id="address-error" class="error-message" role="alert" aria-live="polite"></div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="city" class="form-label">City <span class="required" aria-label="required">*</span></label>
+                                        <input type="text" id="city" name="city" class="form-input" required 
+                                               aria-describedby="city-error" autocomplete="address-level2"
+                                               pattern="[a-zA-Z\s-']{2,}" title="City must contain only letters">
+                                        <div id="city-error" class="error-message" role="alert" aria-live="polite"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="state" class="form-label">State <span class="required" aria-label="required">*</span></label>
+                                        <select id="state" name="state" class="form-input" required aria-describedby="state-error">
+                                            <option value="">Select State</option>
+                                            <option value="AL">Alabama</option>
+                                            <option value="AK">Alaska</option>
+                                            <option value="AZ">Arizona</option>
+                                            <option value="AR">Arkansas</option>
+                                            <option value="CA">California</option>
+                                            <option value="CO">Colorado</option>
+                                            <option value="CT">Connecticut</option>
+                                            <option value="DE">Delaware</option>
+                                            <option value="FL">Florida</option>
+                                            <option value="GA">Georgia</option>
+                                            <!-- Add all other states as needed -->
+                                        </select>
+                                        <div id="state-error" class="error-message" role="alert" aria-live="polite"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="zipCode" class="form-label">ZIP Code <span class="required" aria-label="required">*</span></label>
+                                        <input type="text" id="zipCode" name="zipCode" class="form-input" required 
+                                               aria-describedby="zipCode-error" autocomplete="postal-code"
+                                               pattern="^\d{5}(-\d{4})?$" title="Please enter a valid ZIP code (e.g., 12345 or 12345-6789)"
+                                               placeholder="12345">
+                                        <div id="zipCode-error" class="error-message" role="alert" aria-live="polite"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="deliveryInstructions" class="form-label">Delivery Instructions (Optional)</label>
+                                    <textarea id="deliveryInstructions" name="deliveryInstructions" class="form-textarea" 
+                                              rows="3" placeholder="Any special delivery instructions..."></textarea>
+                                </div>
+
+                                <div class="form-actions">
+                                    <a href="cart.html" class="btn btn-secondary">← Back to Cart</a>
+                                    <button type="button" id="continue-to-payment" class="btn btn-primary">Continue to Payment →</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Step 2: Payment -->
+                        <div id="step-payment" class="checkout-step">
+                            <h2>Payment Information</h2>
+                            
+                            <div class="payment-methods">
+                                <label class="payment-method">
+                                    <input type="radio" name="paymentMethod" value="card" checked>
+                                    <span class="payment-option">
+                                        <span class="payment-icon">💳</span>
+                                        Credit/Debit Card
+                                    </span>
+                                </label>
+                                <label class="payment-method">
+                                    <input type="radio" name="paymentMethod" value="cash">
+                                    <span class="payment-option">
+                                        <span class="payment-icon">💵</span>
+                                        Cash on Delivery
+                                    </span>
+                                </label>
+                            </div>
+
+                            <div id="card-payment" class="payment-section">
+                                <div class="card-element-container">
+                                    <label for="card-element" class="form-label">Card Information</label>
+                                    <div id="card-element" class="card-element">
+                                        <!-- Stripe Elements will create form elements here -->
+                                    </div>
+                                    <div id="card-errors" class="error-message" role="alert" aria-live="assertive"></div>
+                                </div>
+                            </div>
+
+                            <div id="cash-payment" class="payment-section" style="display: none;">
+                                <div class="cash-info">
+                                    <p><strong>Cash on Delivery</strong></p>
+                                    <p>Please have exact change ready. Our delivery driver will collect payment upon delivery.</p>
+                                    <p class="warning">⚠️ Please note: We cannot provide change for amounts over $50.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" id="back-to-delivery" class="btn btn-secondary">← Back to Delivery</button>
+                                <button type="button" id="place-order" class="btn btn-primary">Place Order →</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Processing/Confirmation -->
+                        <div id="step-confirmation" class="checkout-step">
+                            <div class="processing-state" id="processing-order">
+                                <div class="loading-spinner"></div>
+                                <h2>Processing Your Order</h2>
+                                <p>Please wait while we process your payment and confirm your order...</p>
+                            </div>
+
+                            <div class="confirmation-state" id="order-confirmed" style="display: none;">
+                                <div class="success-icon">✅</div>
+                                <h2>Order Confirmed!</h2>
+                                <div class="order-details">
+                                    <p><strong>Order Number:</strong> <span id="order-number"></span></p>
+                                    <p><strong>Estimated Delivery:</strong> <span id="estimated-delivery"></span></p>
+                                    <p><strong>Total Paid:</strong> <span id="total-paid"></span></p>
+                                </div>
+                                <div class="confirmation-actions">
+                                    <button id="download-invoice" class="btn btn-primary">📄 Download Invoice</button>
+                                    <a href="../index.html" class="btn btn-secondary">Continue Browsing</a>
+                                </div>
+                                <p class="tracking-info">We'll send you SMS updates about your order status.</p>
+                            </div>
+
+                            <div class="error-state" id="order-error" style="display: none;">
+                                <div class="error-icon">❌</div>
+                                <h2>Payment Failed</h2>
+                                <p id="error-message">There was an issue processing your payment. Please try again.</p>
+                                <button id="retry-payment" class="btn btn-primary">Try Again</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary Sidebar -->
+                    <div class="order-summary-sidebar">
+                        <div class="summary-card">
+                            <h3>Order Summary</h3>
+                            
+                            <div class="order-items" id="summary-items">
+                                <!-- Items populated by JavaScript -->
+                            </div>
+                            
+                            <div class="summary-calculations">
+                                <div class="summary-line">
+                                    <span>Subtotal:</span>
+                                    <span id="summary-subtotal">$0.00</span>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Tax (8%):</span>
+                                    <span id="summary-tax">$0.00</span>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Delivery:</span>
+                                    <span id="summary-delivery">$4.99</span>
+                                </div>
+                                <hr class="summary-divider">
+                                <div class="summary-line summary-total">
+                                    <span><strong>Total:</strong></span>
+                                    <span id="summary-total"><strong>$0.00</strong></span>
+                                </div>
+                            </div>
+                            
+                            <div class="delivery-estimate">
+                                <p class="delivery-time">🚚 30-45 minutes</p>
+                                <p class="delivery-address" id="delivery-address-preview">Enter delivery address</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TasteAura</h3>
+                    <p>Experience culinary excellence in an elegant atmosphere.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Secure Checkout</h4>
+                    <p>🔒 Your payment information is secure<br>
+                    🛡️ SSL encrypted checkout<br>
+                    ✅ PCI compliant processing</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>

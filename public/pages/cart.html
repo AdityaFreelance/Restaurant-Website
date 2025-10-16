@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your cart - Review and modify your TasteAura food order">
+    <meta name="keywords" content="cart, food order, checkout, restaurant">
+    <title>Your Cart - TasteAura Restaurant</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><a href="../index.html" aria-label="TasteAura Restaurant Home">TasteAura</a></h1>
+                </div>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu" role="menubar">
+                    <li role="none"><a href="../index.html" role="menuitem">Home</a></li>
+                    <li role="none"><a href="menu.html" role="menuitem">Menu</a></li>
+                    <li role="none"><a href="booking.html" role="menuitem">Book Table</a></li>
+                    <li role="none"><a href="order.html" role="menuitem">Order Online</a></li>
+                    <li role="none"><a href="gallery.html" role="menuitem">Gallery</a></li>
+                    <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+                </ul>
+                <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="page-hero" aria-labelledby="cart-title">
+            <div class="container">
+                <h1 id="cart-title">Your Cart</h1>
+                <p class="page-subtitle">Review your order and proceed to checkout</p>
+            </div>
+        </section>
+
+        <section class="cart-section">
+            <div class="container">
+                <div class="cart-layout">
+                    <!-- Cart Items -->
+                    <div class="cart-content">
+                        <!-- Empty Cart State -->
+                        <div id="empty-cart" class="empty-cart-state" style="display: none;">
+                            <div class="empty-cart-icon">🛒</div>
+                            <h2>Your cart is empty</h2>
+                            <p>Looks like you haven't added any delicious items to your cart yet.</p>
+                            <a href="order.html" class="btn btn-primary">Browse Menu</a>
+                        </div>
+
+                        <!-- Cart Items -->
+                        <div id="cart-items-container" class="cart-items" style="display: none;">
+                            <h2>Order Items</h2>
+                            <div id="cart-items" class="items-list" role="list">
+                                <!-- Items will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Cart Actions -->
+                        <div id="cart-actions" class="cart-actions" style="display: none;">
+                            <button class="btn btn-secondary" onclick="clearCart()">Clear Cart</button>
+                            <button class="btn btn-outline" onclick="continueShopping()">Continue Shopping</button>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div id="cart-summary" class="cart-summary-sidebar" style="display: none;">
+                        <div class="summary-card">
+                            <h3>Order Summary</h3>
+                            
+                            <div class="summary-line">
+                                <span>Subtotal:</span>
+                                <span id="cart-subtotal">$0.00</span>
+                            </div>
+                            
+                            <div class="summary-line">
+                                <span>Tax (8%):</span>
+                                <span id="cart-tax">$0.00</span>
+                            </div>
+                            
+                            <div class="summary-line">
+                                <span>Delivery Fee:</span>
+                                <span id="cart-delivery">$4.99</span>
+                            </div>
+                            
+                            <hr class="summary-divider">
+                            
+                            <div class="summary-line summary-total">
+                                <span><strong>Total:</strong></span>
+                                <span id="cart-total"><strong>$4.99</strong></span>
+                            </div>
+                            
+                            <div class="minimum-order" id="minimum-order-notice" style="display: none;">
+                                <p class="warning-text">
+                                    <strong>Minimum order:</strong> $15.00<br>
+                                    <span id="remaining-amount">Add $15.00 more</span>
+                                </p>
+                            </div>
+                            
+                            <div class="checkout-actions">
+                                <button id="checkout-button" class="btn btn-primary btn-large" onclick="proceedToCheckout()" disabled>
+                                    <span class="btn-text">Proceed to Checkout</span>
+                                    <span class="btn-icon">→</span>
+                                </button>
+                                
+                                <p class="delivery-info">
+                                    🚚 Estimated delivery: 30-45 minutes<br>
+                                    📍 Free delivery over $50
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommended Items Section -->
+        <section class="recommended-section" id="recommended-items" style="display: none;">
+            <div class="container">
+                <h2>You might also like</h2>
+                <div class="recommended-grid">
+                    <!-- Recommended items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TasteAura</h3>
+                    <p>Experience culinary excellence in an elegant atmosphere.</p>
+                    <div class="social-links" role="list" aria-label="Social media links">
+                        <a href="#" aria-label="Follow us on Facebook" role="listitem">📘</a>
+                        <a href="#" aria-label="Follow us on Instagram" role="listitem">📷</a>
+                        <a href="#" aria-label="Follow us on Twitter" role="listitem">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul role="list">
+                        <li role="listitem"><a href="menu.html">Menu</a></li>
+                        <li role="listitem"><a href="booking.html">Reservations</a></li>
+                        <li role="listitem"><a href="order.html">Order Online</a></li>
+                        <li role="listitem"><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <address>
+                        <p>📍 123 Culinary Street<br>Foodie District, FD 12345</p>
+                        <p>📞 <a href="tel:+1234567890">(123) 456-7890</a></p>
+                        <p>✉️ <a href="mailto:info@tasteasura.com">info@tasteasura.com</a></p>
+                    </address>
+                </div>
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <div class="hours">
+                        <div><span>Mon-Thu:</span> <span>5PM-10PM</span></div>
+                        <div><span>Fri-Sat:</span> <span>5PM-11PM</span></div>
+                        <div><span>Sunday:</span> <span>4PM-9PM</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TasteAura Restaurant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+        }
+        
+        .checkout-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        .checkout-form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .order-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .payment-method {
+            padding: 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover, .payment-method.selected {
+            border-color: var(--primary-color);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-total {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .total-row.final {
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding-top: 0.5rem;
+            border-top: 2px solid #ddd;
+            margin-top: 0.5rem;
+        }
+        
+        .place-order-btn {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .place-order-btn:hover {
+            background: color-mix(in srgb, var(--primary-color) 90%, black 10%);
+            transform: translateY(-1px);
+        }
+        
+        .order-confirmation {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+        
+        .download-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+        
+        .payment-form {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .payment-form h4 {
+            margin: 0 0 1rem 0;
+            color: #333;
+        }
+        
+        .upi-app-btn {
+            background: white;
+            border: 1px solid #e1e5e9;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .upi-app-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <h1 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">
+            🍽️ Complete Your Order
+        </h1>
+        
+        <!-- Checkout Form -->
+        <div id="checkout-section" class="checkout-grid">
+            <div class="checkout-form-section">
+                <h2>Delivery Information</h2>
+                <form id="checkout-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Street Address *</label>
+                        <input type="text" id="address" name="address" required>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zipCode">ZIP Code *</label>
+                            <input type="text" id="zipCode" name="zipCode" required>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Payment Method</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method selected" data-method="card">
+                            <div>💳</div>
+                            <div>Credit Card</div>
+                        </div>
+                        <div class="payment-method" data-method="upi">
+                            <div>📱</div>
+                            <div>UPI</div>
+                        </div>
+                        <div class="payment-method" data-method="cod">
+                            <div>💵</div>
+                            <div>Cash on Delivery</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Payment Form -->
+                    <div id="card-payment-form" class="payment-form" style="margin-top: 1.5rem;">
+                        <h4>Credit/Debit Card Details</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number *</label>
+                                <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="form-group">
+                                <label for="cardName">Cardholder Name *</label>
+                                <input type="text" id="cardName" name="cardName" placeholder="John Doe">
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date *</label>
+                                <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV *</label>
+                                <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- UPI Payment Form -->
+                    <div id="upi-payment-form" class="payment-form" style="margin-top: 1.5rem; display: none;">
+                        <h4>UPI Payment</h4>
+                        <div class="form-group">
+                            <label for="upiId">UPI ID *</label>
+                            <input type="text" id="upiId" name="upiId" placeholder="yourname@paytm">
+                        </div>
+                        <div class="upi-apps" style="margin-top: 1rem;">
+                            <h5>Or pay with:</h5>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
+                                <button type="button" class="upi-app-btn" data-app="paytm">📱 Paytm</button>
+                                <button type="button" class="upi-app-btn" data-app="gpay">💳 Google Pay</button>
+                                <button type="button" class="upi-app-btn" data-app="phonepe">📲 PhonePe</button>
+                                <button type="button" class="upi-app-btn" data-app="bhim">🏦 BHIM</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cash on Delivery Form -->
+                    <div id="cod-payment-form" class="payment-form" style="margin-top: 1.5rem; display: none;">
+                        <h4>Cash on Delivery</h4>
+                        <div class="cod-info" style="background: #f8f9fa; padding: 1rem; border-radius: 8px; border-left: 4px solid #28a745;">
+                            <p><strong>💵 Cash Payment</strong></p>
+                            <p>Pay with cash when your order is delivered to your doorstep.</p>
+                            <p><small>Please keep exact change ready. Our delivery partner will collect the payment.</small></p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div id="order-items">
+                    <!-- Order items will be populated here -->
+                </div>
+                
+                <div class="order-total">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="order-subtotal">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax (8%):</span>
+                        <span id="order-tax">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Delivery:</span>
+                        <span id="order-delivery">$4.99</span>
+                    </div>
+                    <div class="total-row final">
+                        <span>Total:</span>
+                        <span id="order-total">$0.00</span>
+                    </div>
+                </div>
+                
+                <button class="place-order-btn" id="place-order">
+                    Place Order
+                </button>
+            </div>
+        </div>
+        
+        <!-- Order Confirmation -->
+        <div id="order-confirmation" class="order-confirmation">
+            <div class="success-icon">✅</div>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for your order. Your food will be delivered in 30-45 minutes.</p>
+            <div style="margin: 1rem 0;">
+                <p><strong>Order ID:</strong> <span id="order-id"></span></p>
+                <p><strong>Total Paid:</strong> <span id="total-paid"></span></p>
+            </div>
+            <button class="download-btn" id="download-invoice">📄 Download Invoice</button>
+            <button class="download-btn" onclick="window.location.href='/'">🏠 Back to Home</button>
+        </div>
+    </div>
+    
+    <script>
+        class SimpleCheckout {
+            constructor() {
+                this.cart = this.loadCart();
+                this.selectedPayment = 'card';
+                this.taxRate = 0.08;
+                this.deliveryFee = 4.99;
+                this.freeDeliveryThreshold = 50.00;
+                this.orderId = null;
+                
+                this.init();
+            }
+            
+            init() {
+                if (this.cart.length === 0) {
+                    alert('Your cart is empty. Redirecting to menu...');
+                    window.location.href = '/order';
+                    return;
+                }
+                
+                this.renderOrderSummary();
+                this.setupEventListeners();
+                this.showPaymentForm('card'); // Show card form by default
+            }
+            
+            loadCart() {
+                try {
+                    const checkoutCart = sessionStorage.getItem('checkoutCart');
+                    const regularCart = localStorage.getItem('restaurantCart');
+                    return JSON.parse(checkoutCart || regularCart || '[]');
+                } catch (error) {
+                    console.error('Error loading cart:', error);
+                    return [];
+                }
+            }
+            
+            setupEventListeners() {
+                // Payment method selection
+                document.querySelectorAll('.payment-method').forEach(method => {
+                    method.addEventListener('click', (e) => {
+                        document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+                        e.currentTarget.classList.add('selected');
+                        this.selectedPayment = e.currentTarget.dataset.method;
+                        this.showPaymentForm(this.selectedPayment);
+                    });
+                });
+                
+                // Place order button
+                document.getElementById('place-order').addEventListener('click', () => {
+                    this.processOrder();
+                });
+                
+                // Download invoice button
+                document.getElementById('download-invoice').addEventListener('click', () => {
+                    this.generateInvoicePDF();
+                });
+            }
+            
+            showPaymentForm(method) {
+                // Hide all payment forms
+                document.getElementById('card-payment-form').style.display = 'none';
+                document.getElementById('upi-payment-form').style.display = 'none';
+                document.getElementById('cod-payment-form').style.display = 'none';
+                
+                // Show selected payment form
+                if (method === 'card') {
+                    document.getElementById('card-payment-form').style.display = 'block';
+                } else if (method === 'upi') {
+                    document.getElementById('upi-payment-form').style.display = 'block';
+                } else if (method === 'cod') {
+                    document.getElementById('cod-payment-form').style.display = 'block';
+                }
+            }
+            
+            renderOrderSummary() {
+                const itemsContainer = document.getElementById('order-items');
+                const subtotal = this.getSubtotal();
+                const tax = subtotal * this.taxRate;
+                const delivery = subtotal >= this.freeDeliveryThreshold ? 0 : this.deliveryFee;
+                const total = subtotal + tax + delivery;
+                
+                // Render items
+                itemsContainer.innerHTML = this.cart.map(item => `
+                    <div class="order-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>$${item.price.toFixed(2)} × ${item.quantity}</small>
+                        </div>
+                        <div>$${(item.price * item.quantity).toFixed(2)}</div>
+                    </div>
+                `).join('');
+                
+                // Update totals
+                document.getElementById('order-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+                document.getElementById('order-tax').textContent = `$${tax.toFixed(2)}`;
+                document.getElementById('order-delivery').innerHTML = delivery === 0 
+                    ? '<span style="color: var(--success-color);">FREE</span>'
+                    : `$${delivery.toFixed(2)}`;
+                document.getElementById('order-total').textContent = `$${total.toFixed(2)}`;
+            }
+            
+            getSubtotal() {
+                return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            }
+            
+            async processOrder() {
+                if (!this.validateForm()) return;
+                
+                const button = document.getElementById('place-order');
+                button.innerHTML = '⏳ Processing...';
+                button.disabled = true;
+                
+                // Simulate order processing
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Generate order ID
+                this.orderId = 'ORD' + Date.now().toString().substr(-6);
+                
+                // Show confirmation
+                document.getElementById('checkout-section').style.display = 'none';
+                document.getElementById('order-confirmation').style.display = 'block';
+                document.getElementById('order-id').textContent = this.orderId;
+                
+                const total = this.getSubtotal() + (this.getSubtotal() * this.taxRate) + 
+                             (this.getSubtotal() >= this.freeDeliveryThreshold ? 0 : this.deliveryFee);
+                document.getElementById('total-paid').textContent = `$${total.toFixed(2)}`;
+                
+                // Clear cart
+                this.clearCart();
+            }
+            
+            validateForm() {
+                const form = document.getElementById('checkout-form');
+                const requiredFields = form.querySelectorAll('[required]');
+                let isValid = true;
+                
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        field.style.borderColor = '#dc3545';
+                        isValid = false;
+                    } else {
+                        field.style.borderColor = '#e1e5e9';
+                    }
+                });
+                
+                if (!isValid) {
+                    alert('Please fill in all required fields.');
+                }
+                
+                return isValid;
+            }
+            
+            generateInvoicePDF() {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                // Header
+                doc.setFontSize(24);
+                doc.setTextColor(212, 175, 55);
+                doc.text('TasteAura Restaurant', 20, 30);
+                
+                doc.setFontSize(10);
+                doc.setTextColor(0, 0, 0);
+                doc.text('123 Culinary Street, Food City, FC 12345', 20, 40);
+                doc.text('Phone: (555) 123-4567 | Email: hello@tastea.com', 20, 47);
+                
+                // Invoice title and info
+                doc.setFontSize(18);
+                doc.text('INVOICE', 20, 65);
+                
+                doc.setFontSize(10);
+                doc.text(`Invoice #: ${this.orderId}`, 20, 75);
+                doc.text(`Date: ${new Date().toLocaleDateString()}`, 20, 82);
+                doc.text(`Payment: ${this.selectedPayment.toUpperCase()}`, 20, 89);
+                
+                // Customer info (get from form)
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const email = document.getElementById('email').value;
+                const address = document.getElementById('address').value;
+                const city = document.getElementById('city').value;
+                const zipCode = document.getElementById('zipCode').value;
+                
+                doc.setFontSize(12);
+                doc.text('Bill To:', 20, 110);
+                doc.setFontSize(10);
+                doc.text(`${firstName} ${lastName}`, 20, 120);
+                doc.text(email, 20, 127);
+                doc.text(address, 20, 134);
+                doc.text(`${city}, ${zipCode}`, 20, 141);
+                
+                // Order items
+                doc.setFontSize(12);
+                doc.text('Order Details:', 20, 165);
+                
+                let yPos = 175;
+                doc.setFontSize(10);
+                
+                this.cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    doc.text(`${item.name} x${item.quantity}`, 20, yPos);
+                    doc.text(`$${itemTotal.toFixed(2)}`, 150, yPos);
+                    yPos += 7;
+                });
+                
+                // Totals
+                yPos += 10;
+                const subtotal = this.getSubtotal();
+                const tax = subtotal * this.taxRate;
+                const delivery = subtotal >= this.freeDeliveryThreshold ? 0 : this.deliveryFee;
+                const total = subtotal + tax + delivery;
+                
+                doc.text(`Subtotal: $${subtotal.toFixed(2)}`, 20, yPos);
+                doc.text(`Tax (8%): $${tax.toFixed(2)}`, 20, yPos + 7);
+                doc.text(`Delivery: ${delivery === 0 ? 'FREE' : '$' + delivery.toFixed(2)}`, 20, yPos + 14);
+                
+                doc.setFontSize(12);
+                doc.text(`TOTAL: $${total.toFixed(2)}`, 20, yPos + 25);
+                
+                // Footer
+                doc.setFontSize(8);
+                doc.text('Thank you for dining with TasteAura Restaurant!', 20, 280);
+                
+                // Download PDF
+                doc.save(`TasteAura-Invoice-${this.orderId}.pdf`);
+            }
+            
+            clearCart() {
+                localStorage.removeItem('restaurantCart');
+                sessionStorage.removeItem('checkoutCart');
+            }
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            new SimpleCheckout();
+        });
+    </script>
+</body>
+</html>

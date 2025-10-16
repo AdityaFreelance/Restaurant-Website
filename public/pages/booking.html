@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book a table at TasteAura Restaurant - Reserve your perfect dining experience online">
+    <meta name="keywords" content="restaurant reservation, book table, dining reservation, TasteAura">
+    <title>Book a Table - TasteAura Restaurant</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to main content</a>
+
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1><a href="../index.html" aria-label="TasteAura Restaurant Home">TasteAura</a></h1>
+                </div>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                <ul class="nav-menu" id="nav-menu" role="menubar">
+                    <li role="none"><a href="../index.html" role="menuitem">Home</a></li>
+                    <li role="none"><a href="menu.html" role="menuitem">Menu</a></li>
+                    <li role="none"><a href="booking.html" role="menuitem" aria-current="page">Book Table</a></li>
+                    <li role="none"><a href="order.html" role="menuitem">Order Online</a></li>
+                    <li role="none"><a href="gallery.html" role="menuitem">Gallery</a></li>
+                    <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+                </ul>
+                <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="page-hero" aria-labelledby="booking-title">
+            <div class="container">
+                <h1 id="booking-title">Reserve Your Table</h1>
+                <p class="page-subtitle">Book your perfect dining experience at TasteAura</p>
+            </div>
+        </section>
+
+        <section class="booking-content">
+            <div class="container">
+                <div class="booking-layout">
+                    <div class="booking-form-section">
+                        <form class="booking-form" id="booking-form" action="/api/bookings" method="POST" novalidate>
+                            <div class="form-header">
+                                <h2>Make a Reservation</h2>
+                                <p>Please fill in your details to reserve your table</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guest-name" class="form-label">Full Name <span class="required" aria-label="required">*</span></label>
+                                <input type="text" id="guest-name" name="guestName" class="form-input" required aria-describedby="name-error" autocomplete="name">
+                                <div id="name-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address <span class="required" aria-label="required">*</span></label>
+                                <input type="email" id="email" name="email" class="form-input" required aria-describedby="email-error" autocomplete="email">
+                                <div id="email-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number <span class="required" aria-label="required">*</span></label>
+                                <input type="tel" id="phone" name="phone" class="form-input" required aria-describedby="phone-error" autocomplete="tel">
+                                <div id="phone-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="date" class="form-label">Reservation Date <span class="required" aria-label="required">*</span></label>
+                                    <input type="date" id="date" name="date" class="form-input" required aria-describedby="date-error">
+                                    <div id="date-error" class="error-message" role="alert" aria-live="polite"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="time" class="form-label">Preferred Time <span class="required" aria-label="required">*</span></label>
+                                    <select id="time" name="time" class="form-input" required aria-describedby="time-error">
+                                        <option value="">Select Time</option>
+                                        <option value="17:00">5:00 PM</option>
+                                        <option value="17:30">5:30 PM</option>
+                                        <option value="18:00">6:00 PM</option>
+                                        <option value="18:30">6:30 PM</option>
+                                        <option value="19:00">7:00 PM</option>
+                                        <option value="19:30">7:30 PM</option>
+                                        <option value="20:00">8:00 PM</option>
+                                        <option value="20:30">8:30 PM</option>
+                                        <option value="21:00">9:00 PM</option>
+                                        <option value="21:30">9:30 PM</option>
+                                    </select>
+                                    <div id="time-error" class="error-message" role="alert" aria-live="polite"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="guests" class="form-label">Number of Guests <span class="required" aria-label="required">*</span></label>
+                                    <select id="guests" name="guests" class="form-input" required aria-describedby="guests-error">
+                                        <option value="">Select Guests</option>
+                                        <option value="1">1 Guest</option>
+                                        <option value="2">2 Guests</option>
+                                        <option value="3">3 Guests</option>
+                                        <option value="4">4 Guests</option>
+                                        <option value="5">5 Guests</option>
+                                        <option value="6">6 Guests</option>
+                                        <option value="7">7 Guests</option>
+                                        <option value="8">8 Guests</option>
+                                        <option value="8+">8+ Guests (Please call)</option>
+                                    </select>
+                                    <div id="guests-error" class="error-message" role="alert" aria-live="polite"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="occasion" class="form-label">Special Occasion</label>
+                                    <select id="occasion" name="occasion" class="form-input">
+                                        <option value="">None</option>
+                                        <option value="birthday">Birthday</option>
+                                        <option value="anniversary">Anniversary</option>
+                                        <option value="business">Business Dinner</option>
+                                        <option value="date">Date Night</option>
+                                        <option value="celebration">Celebration</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <fieldset class="preferences-fieldset">
+                                    <legend class="form-label">Seating Preferences</legend>
+                                    <div class="checkbox-group" role="group" aria-labelledby="seating-preferences">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="preferences" value="window" class="checkbox-input">
+                                            <span class="checkbox-custom"></span>
+                                            Window Table
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="preferences" value="quiet" class="checkbox-input">
+                                            <span class="checkbox-custom"></span>
+                                            Quiet Area
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="preferences" value="booth" class="checkbox-input">
+                                            <span class="checkbox-custom"></span>
+                                            Booth Seating
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="preferences" value="accessible" class="checkbox-input">
+                                            <span class="checkbox-custom"></span>
+                                            Wheelchair Accessible
+                                        </label>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="special-requests" class="form-label">Special Requests or Dietary Requirements</label>
+                                <textarea id="special-requests" name="specialRequests" class="form-textarea" rows="4" placeholder="Please let us know about any allergies, dietary restrictions, or special requests..."></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-large" id="submit-booking">
+                                    <span class="btn-text">Reserve Table</span>
+                                    <span class="btn-loading" style="display: none;">Processing...</span>
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
+                            </div>
+                        </form>
+
+                        <!-- Success/Error Messages -->
+                        <div id="booking-success" class="message success-message" style="display: none;" role="alert" aria-live="assertive">
+                            <h3>Reservation Confirmed!</h3>
+                            <p>Thank you for your reservation. We've sent a confirmation email with the details.</p>
+                        </div>
+
+                        <div id="booking-error" class="message error-message" style="display: none;" role="alert" aria-live="assertive">
+                            <h3>Reservation Error</h3>
+                            <p>We're sorry, there was an issue processing your reservation. Please try again or call us directly.</p>
+                        </div>
+                    </div>
+
+                    <div class="booking-info-section">
+                        <div class="info-card">
+                            <h3>Reservation Information</h3>
+                            <div class="info-item">
+                                <h4>📍 Location</h4>
+                                <p>123 Culinary Street<br>Foodie District, FD 12345</p>
+                            </div>
+                            <div class="info-item">
+                                <h4>📞 Phone</h4>
+                                <p><a href="tel:+1234567890">(123) 456-7890</a></p>
+                            </div>
+                            <div class="info-item">
+                                <h4>🕒 Hours</h4>
+                                <div class="hours-list">
+                                    <div>Monday - Thursday: 5:00 PM - 10:00 PM</div>
+                                    <div>Friday - Saturday: 5:00 PM - 11:00 PM</div>
+                                    <div>Sunday: 4:00 PM - 9:00 PM</div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <h4>📋 Policies</h4>
+                                <ul class="policy-list">
+                                    <li>Reservations are held for 15 minutes past the scheduled time</li>
+                                    <li>For parties of 6 or more, please call directly</li>
+                                    <li>Cancellations accepted up to 2 hours before reservation</li>
+                                    <li>Smart casual dress code recommended</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="availability-card">
+                            <h3>Peak Hours</h3>
+                            <p>For the best availability, consider these less busy times:</p>
+                            <ul class="availability-list">
+                                <li><strong>Weekday Early:</strong> 5:00 PM - 6:30 PM</li>
+                                <li><strong>Weekday Late:</strong> 8:30 PM - 9:30 PM</li>
+                                <li><strong>Sunday:</strong> All times generally available</li>
+                            </ul>
+                            <div class="contact-note">
+                                <p><strong>Need immediate assistance?</strong><br>
+                                Call us at <a href="tel:+1234567890">(123) 456-7890</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Information Section -->
+        <section class="booking-features" aria-labelledby="features-title">
+            <div class="container">
+                <h2 id="features-title">Why Book with Us?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" role="img" aria-label="Confirmation icon">✅</div>
+                        <h3>Instant Confirmation</h3>
+                        <p>Receive immediate confirmation of your reservation via email</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" role="img" aria-label="Calendar icon">📅</div>
+                        <h3>Easy Rescheduling</h3>
+                        <p>Modify or cancel your reservation up to 2 hours in advance</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" role="img" aria-label="Bell icon">🔔</div>
+                        <h3>Reminder Service</h3>
+                        <p>Get SMS reminders 24 hours before your reservation</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" role="img" aria-label="Star icon">⭐</div>
+                        <h3>Special Occasions</h3>
+                        <p>Let us know about celebrations for personalized service</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TasteAura</h3>
+                    <p>Experience culinary excellence in an elegant atmosphere.</p>
+                    <div class="social-links" role="list" aria-label="Social media links">
+                        <a href="#" aria-label="Follow us on Facebook" role="listitem">📘</a>
+                        <a href="#" aria-label="Follow us on Instagram" role="listitem">📷</a>
+                        <a href="#" aria-label="Follow us on Twitter" role="listitem">🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul role="list">
+                        <li role="listitem"><a href="menu.html">Menu</a></li>
+                        <li role="listitem"><a href="booking.html">Reservations</a></li>
+                        <li role="listitem"><a href="order.html">Order Online</a></li>
+                        <li role="listitem"><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <address>
+                        <p>📍 123 Culinary Street<br>Foodie District, FD 12345</p>
+                        <p>📞 <a href="tel:+1234567890">(123) 456-7890</a></p>
+                        <p>✉️ <a href="mailto:info@bellavista.com">info@bellavista.com</a></p>
+                    </address>
+                </div>
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <div class="hours">
+                        <div><span>Mon-Thu:</span> <span>5PM-10PM</span></div>
+                        <div><span>Fri-Sat:</span> <span>5PM-11PM</span></div>
+                        <div><span>Sunday:</span> <span>4PM-9PM</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/booking.js"></script>
+</body>
+</html>
