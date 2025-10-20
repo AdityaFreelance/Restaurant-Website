@@ -13,6 +13,7 @@ import Shop from './pages/Shop';
 import Contact from './pages/Contact';
 import About from './pages/About';
 import Accessibility from './pages/Accessibility';
+import Cart from './pages/Cart';
 import { CartProvider } from './context/CartContext';
 
 const App: React.FC = () => {
@@ -33,6 +34,7 @@ const App: React.FC = () => {
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/accessibility" element={<Accessibility />} />
+              <Route path="/cart" element={<Cart />} />
             </Routes>
           </main>
           <Footer />

@@ -6,14 +6,14 @@ const API_KEY = process.env.API_KEY;
 if (!API_KEY) {
   // In a real app, you might want to handle this more gracefully.
   // For this example, we'll throw an error if the key is missing.
-  console.warn("API_KEY environment variable not set. Gemini features will be disabled.");
+  console.warn("API_KEY environment variable not set. Special features will be disabled.");
 }
 
 const ai = new GoogleGenAI({ apiKey: API_KEY });
 
-const model = "gemini-2.5-flash";
+const model = "gemini-pro";
 
-export const generateChefSpecial = async (): Promise<{ title: string; description: string }> => {
+export const generateSpecial = async (): Promise<{ title: string; description: string }> => {
   if (!API_KEY) {
      return {
         title: "Avocado Toast",
@@ -54,7 +54,7 @@ export const generateChefSpecial = async (): Promise<{ title: string; descriptio
     }
 
   } catch (error) {
-    console.error("Error generating chef special:", error);
+    console.error("Error generating special:", error);
     // Return a fallback special on error
     return {
       title: "Golden Lentil Soup",

@@ -69,7 +69,7 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Gemini Chef Special */}
+      {/* Chef Special */}
       <section className="container mx-auto px-4 sm:px-6 lg:px-8">
           <ChefSpecial />
       </section>

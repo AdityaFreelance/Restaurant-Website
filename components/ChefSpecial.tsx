@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { generateChefSpecial } from '../services/geminiService';
+import { generateSpecial } from '../services/specialService';
 import Button from './Button';
 
 interface Special {
@@ -17,7 +17,7 @@ const ChefSpecial: React.FC = () => {
         setIsLoading(true);
         setError(null);
         try {
-            const result = await generateChefSpecial();
+            const result = await generateSpecial();
             setSpecial(result);
         } catch (err) {
             setError('Could not fetch a new special. Please try again.');
